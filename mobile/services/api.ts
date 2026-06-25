@@ -1,7 +1,13 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import { Platform } from 'react-native';
 import { getTokens, saveTokens, clearTokens } from './storage';
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
+// Android emulator routes host-machine localhost through 10.0.2.2
+const DEFAULT_URL = __DEV__ && Platform.OS === 'android'
+  ? 'http://10.0.2.2:3000'
+  : 'http://localhost:3000';
+
+const API_URL = process.env.EXPO_PUBLIC_API_URL ?? DEFAULT_URL;
 
 export const api = axios.create({
   baseURL: API_URL,
