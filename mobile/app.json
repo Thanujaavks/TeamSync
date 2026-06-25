@@ -19,7 +19,8 @@
       "adaptiveIcon": {
         "backgroundColor": "#2563EB"
       },
-      "package": "com.cdazzdev.teamsync"
+      "package": "com.cdazzdev.teamsync",
+      "usesCleartextTraffic": true
     },
     "web": {
       "bundler": "metro",
